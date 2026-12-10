@@ -1,15 +1,10 @@
 {
-  "serial": 1,
+  "serial": 2,
   "entries": [
     {
-      "hash": "0d10c9eb1a556f076d9f9ee8c6b6b9a412657716ba6de0539224a9ed13495b06",
-      "through": "2026-11-17",
+      "hash": "0ae67f4a87531b00682d21e2bce7acc37e55f181506e6e8a1baf54d58b0e6ea7",
+      "through": "2027-12-31",
       "grandfather": false
-    },
-    {
-      "hash": "a81bf37ce21e02f8b009d25835160ac3b4f614411149a05f0769d14306f651a4",
-      "through": "2026-11-17",
-      "grandfather": true
     }
   ]
 }
