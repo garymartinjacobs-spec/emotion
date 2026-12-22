@@ -11,7 +11,34 @@ to ten words from one family to put in order from least to most intense, our
 placing shown after; saved on the phone and copied to send in. A ? screen carries the instructions inside the app. No app store. No
 developer account. No annual fee.
 
-NEW IN v4.12 (21 Sept 2026; built by Astra, reviewed and amended by Claude 21 Sept 2026) - the agreement screen and the semester cut-off
+NEW IN v4.13 (22 Dec 2026) - the Spoken coach's four screens and 640 locations
+  The Spoken coach now opens on an overview and leads through four screens:
+  1 the overview (with "How to use" in four steps), 2 the types of coaching,
+  the time between calls, the scene length and the voice, 3 a location,
+  4 the location, a summary of the choices, Test the voice, and Start.
+  "<- Back" and the phone's own Back step back one screen. After a scene the
+  app returns to screen 4 with the same location. Back during a scene stops
+  the scene.
+  640 locations in one list (locations.json), dealt like a shuffled deck: no
+  location repeats until all have come up, or until the app is closed. They
+  are kept in memory only; nothing is stored. Partners with their own place
+  tap "We already have a location".
+  When the location is outside, or is in the Moving or Nature category, the
+  Coach passes over the five discoveries that need a building.
+  The calls: "silence, one of you or both" replaces "silent"; "one word per
+  exchange" replaces "one word at a time"; "two (three, four, five) words or
+  less per exchange" replaces "two (three, four, five) words at a time";
+  "statements, not questions" replaces "no questions"; and "speak about what
+  you are observing and feeling" is new, the fourteenth speech restriction.
+  The Silent switch and the calls to A and B are gone, so there are seven
+  types and 222 calls.
+  Taking a call is optional, and the text says so everywhere.
+  Help, Spoken coach: "The first call comes one interval after Start" (it
+  said "Go", which is what the phone says when Start is pressed).
+  The words, definitions, situations, ladders, dialogue rules and the access
+  code are unchanged.
+
+NEW IN v4.12 (21 Sept 2026; built by Astra, reviewed and amended by Claude 21 Sept 2026; deployed 21 Sept 2026, commit 23b478e) - the agreement screen and the semester cut-off
   Agreement before the three doors, with the same terms folded under Help.
   A class code can arrive in a link or be typed in the installed app. Its end
   date has one full day of grace in the phone's local calendar. An ended
