@@ -1,14 +1,19 @@
 // Save successful app files; the access file always goes straight to the network.
-const CACHE = 'emotions-5817cc70';
+const CACHE = 'emotions-f09b0621';
 const ASSETS = ['./', './index.html', './manifest.webmanifest',
                 './icon-192.png', './icon-512.png', './icon-512-maskable.png',
                 './apple-touch-icon.png'];
+// The recorded voice (v4.14). Kept for use with no signal, but the app installs without it: the Coach then uses the phone's voice.
+const VOICE_FILES = ['./voice-aoede.bin'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(async c => {
     await Promise.all(ASSETS.map(async url => {
       const response = await fetch(url, { cache: 'reload' });
       if (!response.ok) throw new Error('App file unavailable: ' + url);
       await c.put(url, response);
+    }));
+    await Promise.all(VOICE_FILES.map(async url => {
+      try { const response = await fetch(url, { cache: 'reload' }); if (response.ok) await c.put(url, response); } catch (err) {}
     }));
     await self.skipWaiting();
   }));

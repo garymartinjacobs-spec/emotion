@@ -11,7 +11,36 @@ to ten words from one family to put in order from least to most intense, our
 placing shown after; saved on the phone and copied to send in. A ? screen carries the instructions inside the app. No app store. No
 developer account. No annual fee.
 
-NEW IN v4.13 (22 Dec 2026) - the Spoken coach's four screens and 640 locations
+NEW IN v4.14 (22 Dec 2026) - a recorded voice, three ways to say a call, 96 object calls
+  The Coach speaks in a recorded voice (Aoede, made with Google's Gemini
+  app): 274 recordings, one for each of the 271 different calls and for "Go",
+  "Scene" and the line that tests the voice. They are in one file,
+  voice-aoede.bin (6.3 MB; MP3 at 96 kilobits a second, the quality Gary
+  chose by ear), which the app keeps for use with no signal. Where
+  that file is not on the phone, or a phone will not play a recording, the
+  Coach uses the phone's own voice, as before.
+  Under Voice there is a new choice, "The coaching": "Say it once" (as
+  before), "Repeat it after 3 seconds" (the call is said again 3 seconds after
+  it ends), or "Play a tone before it" (two soft rising notes, then the call).
+  The choice is remembered with the other settings. "Go" and "Scene" are said
+  once. Pause, Stop and "Coach now" cancel a repeat, or a call that is
+  waiting for its tone to end.
+  On a phone the noun "call" reads as a telephone call, so the screens say
+  "coaching": "Coaching every" (was "Time between calls"), "Coach now" (was
+  "Next call now"), "next coaching in 30 s", and so in Help and the summary.
+  The verb "call out" stays; Screen 1 says "your phone will call out".
+  The object calls now say what to do: each begins "find or use" ("find or
+  use a letter", "find or use something heavy"). There are 50 more of them,
+  each naming a quality ("find or use something cold"), so 96 in all and 272
+  calls. The call of the dialogue rule "If you engage in an activity, do it"
+  is now "do an activity and don't talk about it".
+  To change a recording: put its WAV in voice/aoede/raw under its number, then
+  run voice/build_voice.py aoede, gates/apply_v414.py and make_app_html.py,
+  in that order.
+  The words, definitions, situations, ladders, the dialogue rules' titles and
+  texts, the locations, the other calls and the access code are unchanged.
+
+NEW IN v4.13 (22 Dec 2026; deployed 22 Dec 2026, commit cf01517) - the Spoken coach's four screens and 640 locations
   The Spoken coach now opens on an overview and leads through four screens:
   1 the overview (with "How to use" in four steps), 2 the types of coaching,
   the time between calls, the scene length and the voice, 3 a location,
