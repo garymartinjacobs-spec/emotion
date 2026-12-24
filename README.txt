@@ -11,7 +11,103 @@ to ten words from one family to put in order from least to most intense, our
 placing shown after; saved on the phone and copied to send in. A ? screen carries the instructions inside the app. No app store. No
 developer account. No annual fee.
 
-NEW IN v4.14 (22 Dec 2026) - a recorded voice, three ways to say a call, 96 object calls
+NEW IN v4.16 (23 Dec 2026; built and tested, not deployed) - the changes after two audits
+  Gary had ChatGPT audit v4.15 before any upload (29 findings), and then
+  audit the first build of v4.16. v4.15 was never deployed; v4.16 takes its
+  place. Each change is Gary's ruling of 23 December or, where he left it to
+  Claude, the audit finding it follows.
+  Lines that left (30). Actions: "call 911"; "whip your head around and face
+  the opposite direction"; "hold your breath"; "step into their space until
+  they have to react"; "stand toe to toe with them"; "walk three paces
+  backward"; "get higher than them"; "close your eyes"; "lean against the
+  nearest thing"; "nod at them until they nod back". The breath and voice
+  lines, because at home Gary is not there to watch for strain: shout,
+  scream, shriek, wail, hold a single note, gasp, pant, wheeze, gag, retch,
+  cough, copy their breathing, yodel, and the speech restriction "whisper"
+  ("cheer" stays). Objects: "a bottle of pills" and "matches or a lighter".
+  Discoveries, which are always about the place and not the actor: "you find
+  a mark on your own skin" and "you remember why you are here". Body state:
+  "your back has gone".
+  One line changed: "take something to make them feel better" is now "bring
+  them something to make them feel better" (a new recording).
+  The Coach now has 275 actions in the same eleven groups, 94 objects, 98
+  discoveries (48 specific, 50 general), 27 body states and 17 speech
+  restrictions: 523 lines. voice-aoede.bin has 525 recordings (11.1 MB).
+  The Coach's first screen has two more paragraphs: "Every object is
+  imaginary. Mime it, and use nothing real." and "Your safety is paramount.
+  Keep your playing space clear and every real exit open. Do not follow any
+  coaching you believe may be unsafe for you or your partner."
+  Twelve places that are inside but are not buildings are marked so, and a
+  discovery that needs a building is no longer said there: the back of an
+  ambulance, the inside of a tank, the back of an armored truck, the mess
+  tent at a scout jamboree, an apartment elevator, a submarine mess, and, on
+  Gary's ruling that a ship or a trailer is not a building, a houseboat
+  galley, a cruise ship buffet line, the hangar deck of an aircraft carrier,
+  the engine room of a ship museum, the captain's cabin of a pirate ship and
+  the makeup trailer on a movie set.
+  Faults put right, each with a test that failed before and passes now:
+  - at a location, a discovery could come back after only one other of its
+    sort; the line said last from a deck is now never the next one from it;
+  - the silent sound that keeps the volume buttons on the voice is started
+    again, if the phone stopped it, on Resume, after the tone and before
+    the repeat; if the phone refuses it, the scene screen says once: "To
+    adjust the Coach's volume, press the volume buttons while the Coach is
+    speaking.";
+  - Test the voice no longer speaks after you leave the Coach, go Back, or
+    hide the app;
+  - the voice file is checked by its contents and not only its size (where
+    the phone cannot work out a checksum, by its size); a stored copy is
+    taken off the phone only when that copy itself fails the check, and a
+    good stored copy is used when the web sends a wrong one;
+  - after a wrong file, or a download not complete in two minutes, the app
+    waits ten minutes before asking again, so a phone does not download a
+    wrong file over and over; with "Show it only" the setup screens ask
+    for nothing;
+  - a tone that never ends no longer holds the coaching back (4 seconds),
+    and a recorded line that never starts is said in the phone's own voice;
+  - stopping a line in the phone's own voice no longer shows "This phone did
+    not speak."
+  Left for v4.17: saved settings that are damaged, the screen staying awake
+  after Stop, the timers after the phone has been busy, and the word drill.
+  How to upload this version: voice-aoede.bin and index.html first. Then
+  check four addresses by checksum (the page at the app's address and at
+  index.html; the voice file at voice-aoede.bin and at voice-aoede.bin?
+  followed by the first twelve characters of its checksum), and check that
+  access.json is unchanged. Only then sw.js. Then try an installed copy
+  updating from v4.14.
+
+NEW IN v4.15 (22 Dec 2026; built, tested and audited; never deployed, v4.16 takes its place) - more actions and discoveries, and the volume buttons
+  The Coach has 298 actions (82 before), 100 discoveries (40 before) and 18
+  speech restrictions (14 before). Gary set the eleven categories of actions
+  and gave examples for each; Claude added more at his word. The recorded
+  voice has 554 recordings in voice-aoede.bin (11.5 MB; it was 6.3 MB).
+  Touch: the Coach never tells partners to touch each other. The eight
+  actions that required contact are gone. Eight offers of contact joined
+  ("offer them a handshake and wait"): the actor offers, and the partner
+  chooses. The four lines that pass an object between the partners stay.
+  An action is now picked by its category first, each of the eleven with the
+  same chance, and then from that category's own shuffled deck, so a large
+  category (Sounds and breath, 49) comes up no more often than a small one
+  (Copying your partner, 14).
+  Discoveries alternate between a specific one ("you discover a letter") and
+  a general one ("you discover something useful"), 50 of each.
+  Eight discoveries need a building and are passed over at a location that
+  is not a building (five before). One, "you are at the edge of a steep
+  drop", needs the open air and is passed over at a location that is not
+  outside. With "We already have a location" nothing is passed over.
+  Four ways of speaking joined the speech restrictions: murmur, mumble,
+  mutter, babble.
+  Recorded but left out: "stand on one leg" and "walk heel to toe in a
+  straight line" (they test balance). Gary ruled on 22 Dec at 11:30 p.m.:
+  "leave them out".
+  The volume buttons, on iPhones and iPads: while a scene runs with the voice
+  on, the app plays a silent sound under the voice, so the phone's volume
+  buttons change the Coach's volume at any moment of the scene and not only
+  while a line is being said. It starts with Start and ends with Stop, at the
+  end of the scene's time, or when the app leaves the screen. No screen and
+  no wording changed for it, and nothing new is stored on the phone.
+
+NEW IN v4.14 (22 Dec 2026; deployed 22 Dec 2026, commit c3781ad) - a recorded voice, three ways to say a call, 96 object calls
   The Coach speaks in a recorded voice (Aoede, made with Google's Gemini
   app): 274 recordings, one for each of the 271 different calls and for "Go",
   "Scene" and the line that tests the voice. They are in one file,
