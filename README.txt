@@ -11,9 +11,13 @@ to ten words from one family to put in order from least to most intense, our
 placing shown after; saved on the phone and copied to send in. A ? screen carries the instructions inside the app. No app store. No
 developer account. No annual fee.
 
-NEW IN v4.16 (23 Dec 2026; built and tested, not deployed) - the changes after two audits
+NEW IN v4.16 (23 and 24 Dec 2026) - the changes after five audits
   Gary had ChatGPT audit v4.15 before any upload (29 findings), and then
-  audit the first build of v4.16. v4.15 was never deployed; v4.16 takes its
+  audit the second, third, fourth and fifth builds of v4.16 (the first
+  build was replaced before any audit). The third build went live on 23
+  December 2026 for Gary's own iPhone trial; the fourth and the fifth were
+  never uploaded; this is the sixth, which corrects what the audit of the
+  fifth found and holds Gary's rulings of 24 December. v4.15 was never deployed; v4.16 takes its
   place. Each change is Gary's ruling of 23 December or, where he left it to
   Claude, the audit finding it follows.
   Lines that left (30). Actions: "call 911"; "whip your head around and face
@@ -32,7 +36,8 @@ NEW IN v4.16 (23 Dec 2026; built and tested, not deployed) - the changes after t
   them something to make them feel better" (a new recording).
   The Coach now has 275 actions in the same eleven groups, 94 objects, 98
   discoveries (48 specific, 50 general), 27 body states and 17 speech
-  restrictions: 523 lines. voice-aoede.bin has 525 recordings (11.1 MB).
+  restrictions (511), and with the one line that heightens and the eleven
+  rules, 523 lines. voice-aoede.bin has 525 recordings (11.1 MB).
   The Coach's first screen has two more paragraphs: "Every object is
   imaginary. Mime it, and use nothing real." and "Your safety is paramount.
   Keep your playing space clear and every real exit open. Do not follow any
@@ -55,10 +60,10 @@ NEW IN v4.16 (23 Dec 2026; built and tested, not deployed) - the changes after t
     speaking.";
   - Test the voice no longer speaks after you leave the Coach, go Back, or
     hide the app;
-  - the voice file is checked by its contents and not only its size (where
-    the phone cannot work out a checksum, by its size); a stored copy is
-    taken off the phone only when that copy itself fails the check, and a
-    good stored copy is used when the web sends a wrong one;
+  - the voice file is checked by its contents and not only its size (since
+    the sixth build a recording is used only when its whole checksum was
+    worked out and is right); a good stored copy is used before the web is
+    asked, and when the web sends a wrong one;
   - after a wrong file, or a download not complete in two minutes, the app
     waits ten minutes before asking again, so a phone does not download a
     wrong file over and over; with "Show it only" the setup screens ask
@@ -67,14 +72,84 @@ NEW IN v4.16 (23 Dec 2026; built and tested, not deployed) - the changes after t
     and a recorded line that never starts is said in the phone's own voice;
   - stopping a line in the phone's own voice no longer shows "This phone did
     not speak."
-  Left for v4.17: saved settings that are damaged, the screen staying awake
-  after Stop, the timers after the phone has been busy, and the word drill.
-  How to upload this version: voice-aoede.bin and index.html first. Then
-  check four addresses by checksum (the page at the app's address and at
-  index.html; the voice file at voice-aoede.bin and at voice-aoede.bin?
-  followed by the first twelve characters of its checksum), and check that
-  access.json is unchanged. Only then sw.js. Then try an installed copy
-  updating from v4.14.
+  The fourth build (24 Dec 2026), after the third audit:
+  - a recording already on the phone is used before the web is asked, and
+    the ten-minute wait after a wrong or slow download no longer keeps the
+    app from using it;
+  - an open copy of this version cannot remove another version's
+    recording (since the fifth build the page takes nothing out of the
+    phone's store at all; see below);
+  - a download that breaks off partway now starts the ten-minute wait too,
+    and is not started again at the second address; a request that gets no
+    reply at all starts no wait;
+  - installing the update no longer waits without limit for the recording
+    (45 seconds); where the new recording did not arrive, the update
+    carries over a good recording that the version before it held;
+  - a recorded line that starts and then stalls, and a line in the phone's
+    own voice that never reports its end, no longer hold the coaching
+    back: each is taken as over after a set time, and the second saying
+    still follows;
+  - the sentence about the volume buttons is no longer shown in a later
+    scene, or with the voice turned off;
+  - Ladders, "One below, one above": a word is asked only when its family
+    has a word below it and a word above it (17 words left the exercise);
+  - Situations, "One detail changes": a choice that is no longer offered
+    after the change is no longer kept;
+  - a second open window no longer overwrites a newer access record;
+  - saved settings that are damaged no longer stop the app from opening.
+  The fifth build (24 Dec 2026), after the audit of the fourth build:
+  - the update code (sw.js) now knows the recording by its size and its
+    checksum. It stores a recording only if it passes that check, and it
+    never puts a wrong recording in the place of a good one. An update
+    that cannot get the new recording, or is sent a wrong one, carries a
+    good recording over from the version before it, and removes the
+    earlier version's store only when a good recording is safe in the new
+    one. The page itself takes nothing out of the phone's store;
+  - when a recorded line fails after it has begun, the phone's own voice
+    takes it over and the line is handed on once, not twice;
+  - with two windows open, a window that takes up the other window's
+    valid access record no longer asks for a code, also with no signal;
+  - a saved ranking counts only if it holds exactly its ladder's words,
+    each once; a damaged one no longer breaks Copy;
+  - Gary's rulings of 24 December: on ladder 40 "averse" takes the place
+    of "wary of", which had no card in Words; "A campground washhouse"
+    and "A toll booth" are buildings, inside; "A tent revival" is inside
+    and not a building. 235 of the 640 places are not buildings (237
+    before) and 207 are outside (210 before).
+  The sixth build (24 Dec 2026), after the audit of the fifth build:
+  - an update that cannot read an earlier recording keeps it (it was
+    taken for no recording, and deleted with its store);
+  - no recording is stored, replaced, removed or used on the strength of
+    its size alone: its whole checksum must be worked out and be right,
+    in the update code and in the page; until then the Coach uses the
+    phone's own voice;
+  - a store that cannot be opened no longer stops a request that the web
+    can answer, and a marker that cannot be written no longer stops an
+    update;
+  - a good recording is found under any address of the voice file;
+  - a player error that arrives after a line was already handed on no
+    longer has the line said again;
+  - the agreement belongs to the code it was given under: a new code
+    accepted in another window, or an old agreement left behind by a save
+    that failed, no longer opens the app without the agreement;
+  - when the phone cannot save a code or an agreement, the app says so
+    (Gary's two sentences); the agreement then takes a second tap.
+  Left for v4.17: the screen staying awake after Stop, the timers after the
+  phone has been busy, the word drill, the countdown just before a scene
+  ends, the order of ties in "How might they respond?", and the field
+  for copying rankings by hand.
+  How to upload this build over the live third build: the voice file does
+  not change and is not uploaded. Before anything, compare the folder to
+  be uploaded with the audited build, file by file, by whole checksum,
+  and read the checksum of the live access.json. Upload index.html and
+  README.txt first. From a browser tab outside the app (the site's root),
+  check by checksum the page at the app's address and at index.html, and
+  the voice file at voice-aoede.bin and at voice-aoede.bin? followed by
+  the first twelve characters of its checksum; check that access.json is
+  unchanged. Only then upload sw.js, check its checksum, and check the
+  page, the voice file and access.json once more. Then try an installed
+  copy updating from the third build, without deleting the app or
+  clearing what it has saved. access.json is never part of an upload.
 
 NEW IN v4.15 (22 Dec 2026; built, tested and audited; never deployed, v4.16 takes its place) - more actions and discoveries, and the volume buttons
   The Coach has 298 actions (82 before), 100 discoveries (40 before) and 18
