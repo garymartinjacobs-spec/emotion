@@ -1,10 +1,49 @@
 // Save successful app files; the access file always goes straight to the network.
-const CACHE = 'emotions-a3319c8b';
+const CACHE = 'emotions-1e665790';
 const ASSETS = ['./', './index.html', './manifest.webmanifest',
                 './icon-192.png', './icon-512.png', './icon-512-maskable.png',
                 './apple-touch-icon.png'];
 // The recorded voice (v4.14). Kept for use with no signal, but the app installs without it: the Coach then uses the phone's voice.
 const VOICE_FILES = ['./voice-aoede.bin'];
+// v4.16 (finding 37 of the third audit): the install gives the recording this long, and then goes on without it.
+const VOICE_WAIT = 45000;
+// v4.16 (finding 47 of the audit of the fourth build, and finding 51 of the audit of the fifth). The worker knows this version's
+// recording by its size and its SHA-256, the same two the page goes by, and checks a recording before it stores one. The check has
+// three answers: "good" (the right size and the right checksum, worked out in full), "bad" (the wrong size or the wrong checksum)
+// and "unknown" (the checksum could not be worked out). Only "good" lets a recording be stored or carried over, and only a store
+// in which every recording was read and found "bad" counts as holding none. The size alone decides nothing any more.
+const VOICE_SIZE = 11066400;
+const VOICE_SHA = '239bc84b30e2020907503c009873491c25bb546cd181a6ce8652ac7bacd3e99a';
+const VOICE_PATH = new URL(VOICE_FILES[0], self.location.href).pathname;
+const isVoice = url => { try { return new URL(url, self.location.href).pathname === VOICE_PATH; } catch (err) { return false; } };
+async function voiceCheck(buffer) {
+  if (!buffer || buffer.byteLength !== VOICE_SIZE) return 'bad';
+  try {
+    const hash = await crypto.subtle.digest('SHA-256', buffer);
+    return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('') === VOICE_SHA ? 'good' : 'bad';
+  } catch (err) { return 'unknown'; }
+}
+const voiceOK = async buffer => (await voiceCheck(buffer)) === 'good';
+const voiceResponse = buffer => new Response(buffer, { headers: { 'Content-Type': 'application/octet-stream', 'Content-Length': String(buffer.byteLength) } });
+// The recording a cache holds under one address, as bytes, if it passes the check; otherwise nothing. Never an error.
+async function voiceHeld(cache, request) {
+  try { const held = await cache.match(request); if (!held) return null; const buffer = await held.arrayBuffer(); return (await voiceOK(buffer)) ? buffer : null; } catch (err) { return null; }
+}
+// A passing recording that a cache holds under any address of the voice file (buffer), or none. unsure: a copy could not be read,
+// so it is not known that the cache holds no good recording (the sixth build, 24 Dec 2026: an earlier cache whose recording could
+// not be read during an update was taken for one that held none, and was deleted).
+async function voiceIn(cache) {
+  let unsure = false;
+  try {
+    for (const request of await cache.keys()) {
+      if (!isVoice(request.url)) continue;
+      try { const held = await cache.match(request); if (!held) continue; const buffer = await held.arrayBuffer(); const answer = await voiceCheck(buffer);
+        if (answer === 'good') return { buffer, unsure: false }; if (answer === 'unknown') unsure = true; }
+      catch (err) { unsure = true; }
+    }
+  } catch (err) { unsure = true; }
+  return { buffer: null, unsure };
+}
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(async c => {
     await Promise.all(ASSETS.map(async url => {
@@ -12,20 +51,49 @@ self.addEventListener('install', e => {
       if (!response.ok) throw new Error('App file unavailable: ' + url);
       await c.put(url, response);
     }));
-    await Promise.all(VOICE_FILES.map(async url => {
-      try { const response = await fetch(url, { cache: 'reload' }); if (response.ok) await c.put(url, response); } catch (err) {}
-    }));
+    // The recording is asked for once, checked, and stored only if it passes. At the deadline the request is stopped, and nothing
+    // that arrives afterwards is written (finding 47 of the audit of the fourth build, cases A and C).
+    const stop = new AbortController(); let late = false;
+    await Promise.race([Promise.all(VOICE_FILES.map(async url => {
+      try {
+        const response = await fetch(url, { cache: 'reload', signal: stop.signal });
+        if (!response.ok) return;
+        const buffer = await response.arrayBuffer();
+        if (late) return;
+        const passes = await voiceOK(buffer);
+        if (late || !passes) return;
+        await c.put(url, voiceResponse(buffer));
+      } catch (err) {}
+    })), new Promise(done => setTimeout(() => { late = true; try { stop.abort(); } catch (err) {} done(); }, VOICE_WAIT))]);
     await self.skipWaiting();
   }));
 });
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
     const previous = (await caches.keys()).filter(k => k.startsWith('emotions-') && k !== CACHE);
+    // v4.16, the sixth build (finding 53 of the audit of the fifth build): a marker that cannot be written, or an earlier cache
+    // that cannot be cleared, no longer stops the activation; the open pages are always taken over.
     if (previous.length) {
-      const cache = await caches.open(CACHE);
-      await cache.put('./__from-earlier', new Response('1', { headers: { 'Content-Type': 'text/plain' } }));
+      try { const cache = await caches.open(CACHE); await cache.put('./__from-earlier', new Response('1', { headers: { 'Content-Type': 'text/plain' } })); } catch (err) {}
     }
-    await Promise.all(previous.map(k => caches.delete(k)));
+    // v4.16 (finding 37 of the third audit, and finding 47 of the audit of the fourth build). Where the new cache holds no recording
+    // that passes the check, a passing one from an earlier cache (under the plain address or an address with a checksum) is copied
+    // into the new cache before the earlier cache goes, so the recorded voice is not lost with no signal. An earlier cache is
+    // deleted only when the new cache holds a passing recording, or when that earlier cache is known to hold none. If the copy
+    // cannot be written, or an earlier recording cannot be read, the earlier cache keeps its recordings and loses everything else:
+    // the page looks in every cache for a recording, and no page of an earlier version is left to be shown. Where the new
+    // recording did arrive, nothing is carried over.
+    let safe = false;
+    try { safe = !!(await voiceIn(await caches.open(CACHE))).buffer; } catch (err) {}
+    for (const k of previous) {
+      let earlier = null, found = { buffer: null, unsure: true };
+      try { earlier = await caches.open(k); if (!safe) found = await voiceIn(earlier); } catch (err) {}
+      if (found.buffer) {
+        try { const now = await caches.open(CACHE); await now.put(VOICE_FILES[0], voiceResponse(found.buffer)); safe = !!(await voiceHeld(now, VOICE_FILES[0])); } catch (err) {}
+      }
+      if (safe || (!found.buffer && !found.unsure)) { try { await caches.delete(k); } catch (err) {} continue; }
+      try { for (const request of await earlier.keys()) { if (!isVoice(request.url)) await earlier.delete(request); } } catch (err) {}
+    }
     await self.clients.claim();
   })());
 });
@@ -35,11 +103,43 @@ self.addEventListener('fetch', e => {
   if (url.origin === access.origin && url.pathname === access.pathname) {
     return; // No interception: the page's no-store fetch reaches the network directly.
   }
+  // v4.16 (finding 47 of the audit of the fourth build, and finding 36 of the third audit). The page asks the web for the voice file
+  // only after its own look at the store found no recording that passes. So such a request goes to the web, not to the cache; the
+  // reply goes to the page as it arrives, and a copy of it is stored only if it passes the check. A failing reply is never stored,
+  // so it cannot take the place of a good recording, and the page has nothing to take out of the store. With no signal, a stored
+  // copy is the answer.
+  if (url.origin === self.location.origin && url.pathname === VOICE_PATH) {
+    // The sixth build (findings 52 and 55 of the audit of the fifth build): the web is asked first, and a cache that cannot be opened
+    // or written does not stand in the way of its reply; with no signal, a good recording under any address of the voice file
+    // is the answer.
+    e.respondWith((async () => {
+      try {
+        const response = await fetch(e.request);
+        if (response.ok) {
+          const copy = response.clone();
+          e.waitUntil((async () => {
+            try { const buffer = await copy.arrayBuffer(); if (await voiceOK(buffer)) { const cache = await caches.open(CACHE); await cache.put(e.request, voiceResponse(buffer)); } } catch (err) {}
+          })());
+        }
+        return response;
+      } catch (err) {
+        let held = null;
+        try { const cache = await caches.open(CACHE); held = (await voiceIn(cache)).buffer; } catch (err2) {}
+        if (held) return voiceResponse(held);
+        throw err;
+      }
+    })());
+    return;
+  }
   e.respondWith((async () => {
-    const cache = await caches.open(CACHE), navigation = e.request.mode === 'navigate';
-    const hit = navigation
-      ? await cache.match(e.request, { ignoreSearch: true }) || await cache.match('./index.html')
-      : await cache.match(e.request);
+    // The sixth build (finding 52): a cache that cannot be opened or read is the same as an empty one; the web is still asked.
+    const navigation = e.request.mode === 'navigate'; let cache = null, hit = null;
+    try {
+      cache = await caches.open(CACHE);
+      hit = navigation
+        ? await cache.match(e.request, { ignoreSearch: true }) || await cache.match('./index.html')
+        : await cache.match(e.request);
+    } catch (err) { hit = null; }
     if (hit) return hit;
     try {
       const response = await fetch(e.request);
@@ -48,8 +148,9 @@ self.addEventListener('fetch', e => {
       }
       return response;
     } catch (err) {
-      if (navigation) {
-        const page = await cache.match('./index.html');
+      if (navigation && cache) {
+        let page = null;
+        try { page = await cache.match('./index.html'); } catch (err2) {}
         if (page) return page;
       }
       throw err;
