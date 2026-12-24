@@ -1,5 +1,5 @@
 // Save successful app files; the access file always goes straight to the network.
-const CACHE = 'emotions-f09b0621';
+const CACHE = 'emotions-a3319c8b';
 const ASSETS = ['./', './index.html', './manifest.webmanifest',
                 './icon-192.png', './icon-512.png', './icon-512-maskable.png',
                 './apple-touch-icon.png'];
