@@ -4,22 +4,38 @@ SCENE COACH (formerly Emotional Vocabulary) - the installable app (v4)
 
 WHAT THIS IS
 A web app that installs on iPhone and Android like any other app, with an icon
-on the home screen, and works with no signal. All 1,010 words in both groupings
-(seven families and thirteen, plus the "How You Make Me Feel" strip), the 60-second naming DRILL (say it or type it,
-cued by family or not, with a personal best), and RANKING - homework: ladders of up
-to ten words from one family to put in order from least to most intense, our
-placing shown after; saved on the phone and copied to send in. A ? screen carries the instructions inside the app. No app store. No
-developer account. No annual fee.
+on the home screen, and works with no signal. It has three doors. EMOTIONAL
+VOCABULARY holds Words (1,010 words in the seven-family arrangement, 930
+of them in the thirteen-family arrangement, and "Against the clock," a
+60-second naming drill), Situations (four exercises of
+fifteen rounds each) and Ladders (65 ladders of eight to ten words to put in
+order from least to most intense, our placing shown after; finished ladders
+are saved on the phone and can be copied to send in). DIALOGUE RULES holds
+twelve rules in three groups. The SPOKEN COACH calls out coaching during a
+scene, in a recorded voice. A Help sheet carries the instructions inside the
+app, and a class code from Gary opens it. No app store. No developer account.
+No annual fee.
 
-NEW IN v4.16 (23 and 24 Dec 2026) - the changes after five audits
+NEW IN v4.16 (23 to 27 Dec 2026) - the changes after fifteen audits
   Gary had ChatGPT audit v4.15 before any upload (29 findings), and then
-  audit the second, third, fourth and fifth builds of v4.16 (the first
-  build was replaced before any audit). The third build went live on 23
-  December 2026 for Gary's own iPhone trial; the fourth and the fifth were
-  never uploaded; this is the sixth, which corrects what the audit of the
-  fifth found and holds Gary's rulings of 24 December. v4.15 was never deployed; v4.16 takes its
-  place. Each change is Gary's ruling of 23 December or, where he left it to
-  Claude, the audit finding it follows.
+  audit the second, third, fourth, fifth, sixth, seventh, eighth, ninth,
+  tenth, eleventh, twelfth, thirteenth, fourteenth and fifteenth builds of v4.16 (the first build was replaced before any
+  audit). The third build went live on 23 December 2026 for Gary's own
+  iPhone trial; the fourth and the fifth were never uploaded; the sixth
+  went live on 24 December 2026 for his second trial, which it passed; the
+  seventh, the eighth, the ninth, the tenth, the eleventh, the twelfth,
+  the thirteenth, the fourteenth and the fifteenth were audited and never
+  uploaded; this is the sixteenth. The audit of the fifteenth said that
+  nothing had to be corrected before Gary's own trial on his phone. The
+  sixteenth corrects six faults of the Coach that it had left for later,
+  because a trial on one phone would not show faults that are rare. Gary's rulings of the evening of 24 December set what
+  matters most: a student must not have access after the class ends, and
+  the Coach must work. He then asked for a way of working that would stop
+  the audits from finding fault after fault in the access check; since
+  the eleventh build the access check is written to six rules, and a script tries
+  those rules on made-up sequences of events (see below). v4.15 was never
+  deployed; v4.16 takes its place. Each change is Gary's ruling of 23 or 24
+  December or, where he left it to Claude, the audit finding it follows.
   Lines that left (30). Actions: "call 911"; "whip your head around and face
   the opposite direction"; "hold your breath"; "step into their space until
   they have to react"; "stand toe to toe with them"; "walk three paces
@@ -35,9 +51,11 @@ NEW IN v4.16 (23 and 24 Dec 2026) - the changes after five audits
   One line changed: "take something to make them feel better" is now "bring
   them something to make them feel better" (a new recording).
   The Coach now has 275 actions in the same eleven groups, 94 objects, 98
-  discoveries (48 specific, 50 general), 27 body states and 17 speech
-  restrictions (511), and with the one line that heightens and the eleven
-  rules, 523 lines. voice-aoede.bin has 525 recordings (11.1 MB).
+  discoveries (48 specific, 50 general), 27 body states and 24 speech
+  restrictions (518), and with the one line that heightens and the eleven
+  rules, 530 lines (17 speech restrictions and 523 lines before the twelfth
+  build; see there). voice-aoede.bin has 534 recordings (11.3 MB), of which
+  532 are used.
   The Coach's first screen has two more paragraphs: "Every object is
   imaginary. Mime it, and use nothing real." and "Your safety is paramount.
   Keep your playing space clear and every real exit open. Do not follow any
@@ -134,22 +152,577 @@ NEW IN v4.16 (23 and 24 Dec 2026) - the changes after five audits
     that failed, no longer opens the app without the agreement;
   - when the phone cannot save a code or an agreement, the app says so
     (Gary's two sentences); the agreement then takes a second tap.
-  Left for v4.17: the screen staying awake after Stop, the timers after the
-  phone has been busy, the word drill, the countdown just before a scene
-  ends, the order of ties in "How might they respond?", and the field
-  for copying rankings by hand.
-  How to upload this build over the live third build: the voice file does
-  not change and is not uploaded. Before anything, compare the folder to
-  be uploaded with the audited build, file by file, by whole checksum,
-  and read the checksum of the live access.json. Upload index.html and
-  README.txt first. From a browser tab outside the app (the site's root),
-  check by checksum the page at the app's address and at index.html, and
-  the voice file at voice-aoede.bin and at voice-aoede.bin? followed by
-  the first twelve characters of its checksum; check that access.json is
-  unchanged. Only then upload sw.js, check its checksum, and check the
-  page, the voice file and access.json once more. Then try an installed
-  copy updating from the third build, without deleting the app or
-  clearing what it has saved. access.json is never part of an upload.
+  The seventh build (24 Dec 2026), after the audit of the sixth build and
+  Gary's iPhone trial of the sixth build:
+  - two windows with a class code whose date has passed no longer keep
+    each other checking access: such a record is saved as ended at once,
+    and a window that is told the store changed takes the record up
+    without checking the access file;
+  - an agreement counts only if it was saved with its code (Gary's
+    choice, 24 December). An agreement saved by a build before the sixth
+    names no code and is not carried over: such a phone is asked to agree
+    once, and for no code;
+  - a code that the phone could not save holds for the visit (since the
+    fourteenth build: not while the phone refuses the read of its newest
+    access file; see there), and the
+    sentence about an agreement that could not be saved is shown again
+    for each new code;
+  - a download of the recording that fails after a new version has taken
+    over no longer starts the ten-minute wait;
+  - showing a finished ladder writes nothing, and a read of the saved
+    rankings that fails erases none of them;
+  - an error that the phone's voice reports after a line has ended puts
+    up no message;
+  - each saved setting of the Coach is taken only if the app offers it;
+  - the update code: a list of stores that cannot be read no longer stops
+    an update, and a recording that a store lists and then does not
+    return is kept;
+  - four small items: a screen lock that the phone grants after Stop is
+    given back; no call is promised when the scene will end first; tied
+    answers in "How might they respond?" are listed in the round's
+    order; there is one field for copying by hand, with the latest text;
+  - Gary's private class-codes page takes three codes (it took two).
+  The eighth build (24 Dec 2026), after the audit of the seventh build
+  and Gary's rulings of that afternoon:
+  - "Start again" on a finished ladder removes nothing: the saved order
+    stays until the new order is finished (Gary's ruling). The question
+    is asked whenever the ladder on the screen is finished, also when
+    the phone cannot read what it saved;
+  - a finished order that the phone could not save is tried again every
+    five seconds for as long as it is on the screen;
+  - Copy, when the saved ladders cannot be read, copies nothing and says
+    "This phone could not read your ladders; tap Copy again." (Gary's
+    sentence). The field for copying by hand holds the latest text only,
+    and goes when the list of ladders is shown again;
+  - the link that is handed out carries the class code after "#" (Gary's
+    ruling); a browser does not send that part of an address to a
+    server. A link of the earlier form, with "?c=", still works, and the
+    update code stores a page without the query of its address;
+  - a window that has learned from a newer access file that access has
+    ended is not reopened by an older answer that another window saves;
+  - an agreement is stored only where the phone holds the code it was
+    given under; an agreement held for the visit stays good when a newer
+    record for the same code arrives; a message about a record goes when
+    another window's record takes its place;
+  - Stop, then Start, while the phone is still deciding on the screen
+    lock: if it then refuses, the new scene asks once more;
+  - a text size that the phone cannot save is used for the visit;
+  - with no signal, a good recording in an earlier store is an answer;
+  - the naming drill and Help said "In one study, adults named twelve
+    or thirteen emotions in a minute on average" (the study is Hegefeld
+    and others, Emotion, 2023), where "Most people can name ten to
+    fifteen" stood before. The ninth build takes the sentence out
+    again (see below);
+  - two places became buildings, inside (Gary's rulings): a guard post
+    at a base gate and a car wash bay. 233 of the 640 places are not
+    buildings, and 205 are outside;
+  - Gary's private class-codes page loads a later live file that was
+    made somewhere else, so that a new file cannot leave out an entry;
+  - the checks: the wording check reads every string of the scripts and
+    style sheets, the words in attributes and every field of the
+    exercises; the check after an upload names the live build as the one
+    to go back to, takes the README's checksum, and requires two timed
+    readings between the two uploads; every test result carries the
+    checksum of the page it was run on.
+  The ninth build (24 Dec 2026), after the audit of the eighth build and
+  Gary's ruling of that evening:
+  - the naming drill and Help no longer mention a study (Gary: "Don't
+    mention the study. Just provide the instructions to identify 20
+    emotions in a minute."). The drill says "Try for twenty; the words
+    are in your head, they just need cues." Help says "with twenty as
+    the target" and nothing after it about a study;
+  - a window that took a class code up from an older access file takes
+    up a later notice that the code has ended, and checks the newest
+    file at once when it has read a newer file itself;
+  - an answer from an older access file is not written over a saved
+    "access has ended": not at a routine check when the phone refused
+    the read of what it had saved, and not at a link for the same code.
+    A window that knows better puts its newer decision back;
+  - a newer record for the same code leaves the warning "This phone
+    could not save your agreement" as it is, so the next tap goes in;
+  - the app's own second try at saving a finished ladder writes only
+    while the ladder is on the screen, and never over a ranking that
+    another window saved in the meantime;
+  - a finished ladder that was opened while the phone could not be read
+    looks unfinished; at the next tap the phone is read again and the
+    saved order is shown. An order finished while the phone still
+    cannot be read is not saved over the one the phone holds. The list
+    shows what the phone last gave, not "none done";
+  - the Coach's settings: where the phone refused the read as the app
+    opened, the first change no longer saves the starting choices over
+    the saved ones;
+  - a text size on the screen stays when the phone refuses the next
+    read of it;
+  - the field for copying by hand goes when the student leaves the
+    ladders, and when another window saves a ranking;
+  - Gary's private class-codes page shows a link only for a code that
+    the file in hand holds (the file the page made, or the live file it
+    read), and does one thing at a time: "Check the live file" is off
+    while a file is being made;
+  - the checks: the wording check also compares the two builds in order,
+    place by place, so that two labels that change places, a button's
+    mark of one character, and a string with no word in it are
+    reported; the readings between the two uploads carry their date;
+    the test of the upload check writes nothing into the source folder.
+  The tenth build (24 Dec 2026), after the audit of the ninth build:
+  - access: whenever the app is opened or comes back to the front, it
+    looks first at what the phone holds, with or without a signal. So a
+    second window that missed the news that access had ended closes when
+    the student returns to it; a window left at the front looks again by
+    itself;
+  - access: an end by the date is saved under the number of the access
+    file that gave the date, so that a later file that extends the date
+    reopens the app;
+  - access: a link for the code the phone already holds no longer makes
+    a returning student agree again when the phone refused one read;
+  - the Coach's settings: every choice made since a load that failed is
+    kept, not only the last one ("Show it only" could turn back into
+    "Speak it aloud"); the saved settings are on the screen when the
+    Coach is opened; and a change in one window is saved with what
+    another window saved meanwhile, not over it;
+  - the ladders: a finished order is not saved over an order that
+    another window saved for the same ladder meanwhile (that ranking
+    stands, and the app says "This phone could not save the ladder; it
+    will be gone when you leave."); the second try reads the phone once;
+    the list counts a ladder saved in this visit when a read is refused;
+  - the text size: a tap on a size shows that size at once; a damaged
+    saved value that is a list is not taken for a size;
+  - Gary's private class-codes page: a link belongs to its own row and
+    is shown only when the file in hand holds that row's code, date and
+    mark; a file is made from the rows as they were when the button was
+    pressed;
+  - the wording check compares the strings of the scripts as the scripts
+    hold them, with their spaces, and reads an attribute of one letter.
+  The eleventh build (25 Dec 2026), after the audit of the tenth build:
+  - THE RULES OF THE ACCESS CHECK, which the code is now written to:
+    R1  The phone keeps the number of the newest access file it has ever
+        been given, for every window and across restarts. A file with a
+        lower number is never applied.
+    R2  A code opens the app only if the newest file the phone has been
+        given lists it with a date that has not passed.
+    R3  Once a code has ended on a phone, only a file at least that new
+        which lists it with a date that has not passed reopens it.
+    R4  The date has passed when the LATER of the phone's clock and the
+        website's time is past the end of the day after "through".
+    R5  The file is read when the app opens, when it comes back to the
+        front, at Start, when the signal returns, and every ten minutes
+        while the app is at the front.
+    R6  In doubt, closed. An "ended" that could not be saved is tried
+        again until it is saved; a record that cannot be read opens
+        nothing.
+    gates/access_model.js makes up sequences of events (the web answers
+    with the newest file, an older one or not at all; a file is published;
+    days pass; the phone's date is set back; a code is entered; a window
+    is started again; the phone refuses a save or a read; an answer comes
+    late while the other window looks), plays each on the real page in
+    two real windows, and checks the rules after every step. It is run
+    before a build goes to an auditor;
+  - access: the website's time (Gary's ruling A, 24 Dec 2026, 11:54
+    p.m.). With every access file it reads, the app notes the time the
+    website gives (the answer's Date; on the site that is the time of
+    the answer, read on 25 Dec 2026), and it goes by whichever is later,
+    that or the phone's clock. A phone whose date is set back no longer
+    opens again while it has a signal;
+  - access: the newest file number is kept in the phone's store (one
+    more small value, emo-seen, where the record does not already carry
+    it), so an older file can no longer reopen a code in another window
+    or after a restart;
+  - access: an "ended" that the phone could not save is saved a moment
+    later; a copy left open reads the file at Start, when the signal
+    returns and every ten minutes; nothing can keep the file from being
+    asked for;
+  - access: the entry for phones that had version 4.11 before class
+    codes existed is gone (his ruling of 24 Dec 2026, 11:59 p.m.). Its
+    dates, 31 October and 17 November 2026, had passed; it now served
+    only a phone whose date was set back. A mark for it in an access
+    file is ignored. The class-codes page still shows its box "Use for
+    phones upgrading from v4.11"; the box does nothing in the app;
+  - the Coach: when the phone's own voice is used and it never starts,
+    the screen says "This phone did not speak. Turn the volume up, or
+    use Show it only." and the coaching goes on on the screen (it used
+    to go on with nothing said and nothing shown);
+  - the Coach: a look for the recording in the phone's store that never
+    finishes no longer keeps the recorded voice away until the app is
+    opened again; no line begins in the last six seconds of a timed
+    scene, so "Scene" cuts none off; Start stops a voice test; a change
+    of settings cannot reach into a scene that is running; and the
+    screen lock is asked for again when the phone takes it back;
+  - the ladders: "Next ladder" opens the ladder its label shows.
+  The twelfth build (25 Dec 2026), after the audit of the eleventh build:
+  - Gary's ruling "A" (25 Dec 2026, 11:33 a.m.): the app goes on opening
+    with no signal, on what the phone holds. It does not require an
+    answer from the website at every opening;
+  - access: every valid answer counts. An answer whose request had been
+    overtaken (a code was entered while the look at the opening was still
+    out) was dropped before its number was kept, so a newer file that had
+    withdrawn a code was forgotten and an older one opened the app;
+  - access: a saved permission that an older file judged opens nothing
+    until a file at least as new as the newest one the phone has been
+    given has judged it; and where the record on the phone may have
+    changed and cannot be read, the app is closed until it can be. The
+    screen then says "Connect to the internet once to open the app.";
+  - access: while the app is open, the website's time is never replaced
+    by an earlier one, and the time of an answer that is refused does not
+    count. It is not stored: a website time that was wrongly late is
+    forgotten when the app is closed and opened again;
+  - access: a check asked for while a code is being entered runs after
+    it. A code that a file left out is opened again only by a file with a
+    HIGHER number. Of two different files under one number, only what
+    both list counts;
+  - access: the newest file number is always kept under its own key
+    (emo-seen), beside the record;
+  - Start begins a scene only where the app is open, and a scene is
+    stopped whenever the app is not open (this sentence was corrected in
+    the thirteenth build: Start does not wait for the website; see there);
+  - the update: the service worker knows its page by its SHA-256. An
+    update in which either page address still gives another page does not
+    go through; the version on the phone stays whole, and the phone tries
+    again later;
+  - the Coach: with "Play a tone before it", no line begins in the last
+    seven seconds of a timed scene, and a line whose tone came late does
+    not begin where "Scene" would cut it off; the countdown promises only
+    coaching that will come; where the look for the recording in the
+    phone's store takes too long, the web is asked; a recorded line that
+    stops partway is said in full in the phone's own voice; the second
+    saying still comes when the phone's own voice breaks off; and "Scene"
+    is spoken, or not, as the scene was;
+  - the Coach's speech restrictions, by Gary's word (25 Dec 2026, 11:48
+    a.m. to 12:32 p.m.): "point of view only: I feel, I am, I want, I
+    think" is now "I feel, I am, I want, I think"; "free speech" is now
+    "say whatever you like"; and seven joined: "numbers instead of words",
+    "use sounds instead of words", "stay silent until you have to speak",
+    "speak only while you are using an object", "repeat one word over and
+    over", "use a word your partner just said" (six from his own
+    documents on restricted dialog) and "exclamations only" (his own).
+    There are 24 now;
+  - the voice file changed: the eight new recordings (Gemini, the same
+    voice) stand at its end, and every earlier recording is where it was.
+    The shorter line plays the end of its own recording (until the
+    thirteenth build; see there); the recording of "free speech" stays
+    in the file and is not used. voice-aoede.bin is
+    now 11,273,472 bytes, and a phone that updates downloads it once.
+  The thirteenth build (25 Dec 2026), after the audit of the twelfth build:
+  - access: a saved permission opens nothing while the phone cannot read
+    the number of its newest access file. Before, where the phone refused
+    that one read at a start with no signal, a permission that an older
+    file had given opened the app; and a code that was accepted just as
+    a newer file became known left the app open. The screen says "Connect
+    to the internet once to open the app." until the number can be read.
+    A phone whose store refuses everything still opened for the visit on
+    a code that the website's file listed (CHANGED in the fourteenth
+    build, which closes that door; see there);
+  - access: the phone now keeps the newest access file itself under
+    emo-seen: its number and, for each code, the checksum and the date
+    (no code). Before, it kept the number alone, and two different files
+    under one number were known as two only while both were in one
+    window. Now, in every window and after a restart, only what both
+    list counts, each code to the EARLIER of its two dates, and a code
+    that one of them left out stays out until a file with a HIGHER
+    number lists it. A saved permission that the kept file of its own
+    number speaks against (it leaves the code out, or gives it an
+    earlier date) opens nothing until the website has answered;
+  - access: only an answer that has just arrived from the website opens
+    anything. A file that the phone still holds from before can end
+    access or refuse a code; it cannot open the app again or accept a
+    code. Before, a code that had ended by its date opened again when
+    the phone's date was set back and an older answer arrived;
+  - access: a renewal that arrived while the phone refused the read of
+    its record is saved when the read works again;
+  - Start: a scene begins at once, on what the phone holds. The look at
+    the access file that Start sets off runs meanwhile, and it stops the
+    scene if its answer ends access. Start does not wait for the website:
+    waiting would hold back "Go" for up to three seconds on a slow
+    connection, for every student. Where the phone already knows that the
+    code's date has passed, Start begins nothing;
+  - the class-codes page: the page remembers, in the browser it is
+    opened in, the highest file number it has made (a number and nothing
+    else), and numbers a new file above both that and the live file.
+    Before, the page opened again within ten minutes of an upload read
+    the earlier live file (GitHub goes on giving it for that long) and
+    used again the number it had just used. To change anything, make a
+    new file with the page; never upload two different files that carry
+    one number;
+  - the Coach: where a recorded line cannot be played and fewer than six
+    seconds of a timed scene are left, the line is not said in the
+    phone's own voice ("Scene" would have cut it off). As before, the
+    second saying of "Repeat it after 3 seconds" comes only where six
+    seconds are left: ending on time comes first;
+  - the voice file: "I feel, I am, I want, I think" is a recording of its
+    own, cut from the recording it was the end of and written at the end
+    of the file. Before, it was played from the middle of that recording,
+    and its first frame leaned on 248 bytes of sound from the frames
+    before it. Every earlier recording is where it was. voice-aoede.bin
+    is now 11,312,640 bytes and holds 534 recordings, of which 532 are
+    used; a phone that updates downloads it once;
+  - the update: the service worker stores an answer for one of the
+    page's own two addresses only if it is this build's page, whatever
+    kind of request brought it. Before, only a request for a page to
+    show was checked, and a request of another kind for the page's
+    address could put another build's page in the store;
+  - the checks: gates/access_model.js has more checks (a record judged by
+    the newest file, the newest file kept under emo-seen, nothing ended
+    opens again without a file that may open it, a renewal is saved,
+    what the store holds opens, Start at its own instant) and more
+    events (a second file under one number, days that pass while the
+    phone sleeps, a website time that is old, a start while the phone
+    refuses a read, a refusal of the number), and plays first the eight
+    sequences that the audit asked for. Gate 10 refuses a worksheet in
+    which one reading is written twice. Gate 9 reports a change in what
+    a control does (its marks) and in the page's language.
+  The fourteenth build (25 Dec 2026), after the audit of the thirteenth
+  build. One thing in the app is changed, and nothing else:
+  - access (finding 157): a code that is typed opens nothing while the
+    phone refuses the read of its newest access file (emo-seen). Before,
+    a code typed where the phone let the record be neither read nor saved
+    was let in "for the visit" although the kept file could not be read.
+    A phone that had saved a withdrawal (the record says "ended", or the
+    kept file leaves the code out) and at that moment refused both reads
+    then accepted the code again from an older answer of the website
+    that still listed it, and a scene started. Now such a code waits like
+    every other permission: the screen says "Connect to the internet once
+    to open the app." (the sentence the app already had), the read is
+    tried again every two seconds, and when it works the app opens if
+    nothing the phone has kept speaks against the code, or shows that
+    access has ended if something does. The cost: a phone that lets the
+    app read nothing at all from its store stays closed; in the
+    thirteenth build it opened for the one visit. What a phone can read
+    still decides everything else: a stored permission that the kept file
+    agrees with opens with no signal, as before (Gary's ruling "A"), and
+    a code typed where only the record cannot be read, and the kept file
+    can, still opened for the visit (CHANGED in the fifteenth build);
+  - the checks: gates/access_model.js plays a ninth written sequence,
+    which is the audit's own (a withdrawal is saved, the phone then
+    refuses both reads, and an older file answers the code typed again),
+    and has a new event in its made-up sequences: a code typed while the
+    phone refuses a read. On the thirteenth build the ninth sequence
+    fails. Gate 9 now reads EVERY mark of every element of the page
+    except its id (finding 166): a box that cannot be typed in
+    (readonly), a button that takes no tap (inert) and a button that the
+    keyboard passes over (tabindex) had changed nothing that the gate
+    read.
+  Found by the audit of the thirteenth build and NOT corrected in the
+  fourteenth (Gary's rule of 25 December, 8:06 p.m.: as few changes as
+  possible, so that a working app can be audited and uploaded); each is
+  left for v4.17:
+  - 158: a phone that held a record from before the kept file existed,
+    where two different files were published under one number and the
+    student then changed to another code, can forget the earlier of two
+    dates for the first code. It needs two files under one number, which
+    the class-codes page does not make;
+  - 159: a first code entry that is answered by an older copy of the
+    access file (GitHub can give one for about ten minutes after an
+    upload) while the phone already holds a newer file is told "Connect
+    to the internet once to open the app.", and the sentence stays after
+    the newer file has arrived. Typing the code again opens the app;
+  - 160: a saved value that is there and cannot be parsed is read as
+    "nothing saved" (see below, "Not changed, by choice");
+  - 161: an access file numbered 0 is read and is not kept. The
+    class-codes page numbers from 1;
+  - 162: where two windows of the app are open on one phone and one of
+    them has just learned of a withdrawal, a tap on Start in the other
+    in the instant before it is told can begin a scene, which is stopped
+    when that window is told or its own look at the file ends;
+  - 163: two class-codes pages that make a file at the same instant can
+    give both the same number. One person makes the file, in one
+    browser, one page at a time;
+  - 164: the machine test of the access check looks at the windows after
+    each step has come to rest, and can miss what is wrong only between
+    two looks;
+  - 165: a recorded line that is asked for with six seconds left and
+    whose sound starts three seconds late is cut off by "Scene"
+    (corrected in the sixteenth build);
+  - 167: the button that offers a new version stands in the part of the
+    page that is hidden on the code screen and on the "access has ended"
+    screen, so a student who waits on one of those screens is not offered
+    it there (the audit read this in the code).
+  The fifteenth build (26 Dec 2026), after the audit of the fourteenth
+  build. One rule in the access check is made complete:
+  - access (finding 168): nothing opens the app while the phone refuses
+    the read of the access RECORD. Before, a phone that had saved a
+    withdrawal in the record, and could not save it in the kept file
+    (emo-seen) before the app was closed, and then refused the read of
+    the record at the next opening, accepted the withdrawn code again
+    from an older answer of the website. Now a code that is typed while
+    the record cannot be read waits, with the sentence the app already
+    had ("Connect to the internet once to open the app."). Found while
+    correcting it: a window that was open and came back to the front, and
+    could not read the record, was let in again by an older answer in the
+    same way. It now waits too. The read is tried again every two
+    seconds, and the app then opens by itself or shows that access has
+    ended. A scene that is running is not stopped because one routine
+    look at the record was refused. The cost: a student whose phone
+    refuses that read waits, where before a good code opened the app for
+    the visit;
+  - finding 170: a code typed while the record could not be read is saved
+    when the read works, so it is typed once and the agreement is kept.
+    Where the phone refuses that save, the sentence about it is shown;
+  - finding 169: a permission that goes on waiting keeps the sentence
+    that says so. No sentence is new or reworded;
+  - the checks: gates/access_model.js plays a tenth and an eleventh
+    written sequence (the two routes above) and has a new event; it asks
+    that a Start that begins a scene also asks the website, and that the
+    scene stops when that answer ends access (finding 171); and the
+    exception for a code typed while the record could not be read is
+    taken out, because it is no longer needed (finding 172).
+  Found by the audit of the fourteenth build and left for v4.17, with 158
+  to 165 and 167 above:
+  - 173: gate 9 compares visible text and the marks of the page's
+    elements. It does not read the marks of script and style, so it does
+    not show that every control works; the browser tests do that;
+  - 174: with "Repeat it after 3 seconds" and coaching every 15 seconds,
+    a recording that starts late (by about two seconds or more) can have
+    its second saying cut off by the next coaching (corrected in the
+    sixteenth build).
+  The sixteenth build (27 Dec 2026), after the audit of the fifteenth
+  build. Only the Coach is changed (Gary's ruling "A", 1:19 a.m.); the
+  access check is the fifteenth build's, letter for letter:
+  - 22: the scene clock goes by the time that has really passed. Before,
+    it took one second off each time its timer called, and on a busy
+    phone the timer calls late, so a scene ran long. A Pause takes
+    nothing off and adds nothing, also where it does not fall on a whole
+    second. After a freeze there is one coaching at most, and the next
+    comes a full interval later;
+  - 165 and 174: a recorded line begins only while it can still end, with
+    half a second to spare, before the end of the scene and before the
+    next coaching, whichever comes first. A line whose sound comes too
+    late for that is not heard; it stays on the screen. Before, it began
+    and was cut off. (Finding 174 was about the second saying of "Repeat
+    it after 3 seconds"; the rule holds for every line, because after a
+    freeze of the phone a first saying could be cut off too.) The scene
+    ends on time and the next coaching comes on time. The cost: where sound
+    starts late, a long second saying or a long last line is not heard at
+    all, where before a part of it was heard. In the phone's own voice,
+    whose lines have no known length, a line needs six seconds before the
+    next coaching. A tone whose line is given up is stopped with it;
+  - 11: on an iPhone or iPad a silent sound keeps the volume buttons on
+    the Coach's voice between lines. The app now looks once a second
+    whether that sound still moves. If it has stood still for three
+    looks, the app starts it again in a gap between lines, twice at most,
+    and then shows, once in the scene, the sentence it already had: "To
+    adjust the Coach's volume, press the volume buttons while the Coach
+    is speaking." It cannot tell whether the buttons really act on the
+    voice; only a trial on a phone shows that;
+  - 15: the recordings that the phone holds are looked for as soon as the
+    app is open and speech is on, and not only when the Coach is opened.
+    This uses no data, and Start does not wait for it. At the first use,
+    before the recording has been downloaded, the phone's own voice still
+    speaks: use Test the voice until the recorded voice is heard;
+  - 181: a scene that began without the recording stayed with the phone's
+    own voice also after the signal had returned. Now the return of the
+    signal asks for the recording, and the next line is said in it;
+  - the checks: gates/coach_model.js is new. It plays made-up scenes on a
+    clock of its own, with timers and sounds that come late, freezes,
+    pauses and taps, and asks ten rules of each. Gate 10 now also
+    asks that a copy of the recording that belongs to the build to go
+    back to is kept (finding 182).
+  Found by the audit of the fifteenth build and left for v4.17 (none of
+  them opens the app for a code that has ended):
+  - 175: where a code was typed while the phone refused the read of the
+    record, and a newer file that leaves the code out has reached the
+    phone since, the older permission can still be written beside it. The
+    app stays closed. Do not go back to the sixth build once students
+    hold codes: it does not know the kept file;
+  - 176 and 178: after such a refusal, or where a code was left out and is
+    listed again, a student can be asked for the agreement again although
+    it is saved; with two windows open, one asks and the other does not;
+  - 177: the kept number of the newest file can lag behind the record;
+  - 179: "I agree" tapped just as the reads work again can say that the
+    agreement could not be saved. The second tap works;
+  - 180: the machine test skips some of its checks at one step.
+  Not changed, by choice: a saved value that is there and cannot be
+  parsed (damaged) is still read as "nothing saved", and the next save
+  replaces it; refusing to save over it would leave that phone unable
+  to save again.
+  Left for v4.17: the clock of the word drill after the phone has been
+  busy, the word drill when the family is changed, time limits for the update's own
+  files, what an update downloads, a line that is said a second time in
+  the phone's voice when its recording breaks off partway (finding 122:
+  its opening words are then heard twice),
+  the same words coming from two types of coaching in a row (finding
+  127), a class list with no code in the class-codes page (finding 129),
+  the box for version 4.11 phones in that page, how
+  iPhones and iPads are recognized, the Help sentence about what the
+  phone saves, whether the app should say when a setting could not be
+  saved, the sentence about a code that could not be saved where the
+  phone still holds an earlier code, a recording that is written into
+  an earlier store after the update's last look at that store and
+  before the store is removed (finding 68), and a link with a code that does not open the app on a phone
+  that holds another working code: the app stays open and says nothing
+  about the link (finding 101).
+  How to upload this build over the live sixth build: the voice file
+  CHANGED in the twelfth build and again in the thirteenth (the fourteenth,
+  the fifteenth and the sixteenth have the thirteenth's file, unchanged), and is
+  uploaded too, together with
+  index.html and README.txt and before sw.js. Before anything, compare the files to be
+  uploaded with the audited build, file by file, by whole checksum; read the
+  checksums of the live page, of the live sw.js and of the live access.json;
+  and have the sixth build's files to hand (the build to go back to, with its
+  own voice-aoede.bin). Upload voice-aoede.bin, index.html and README.txt
+  first. From a browser tab outside the app (the
+  site's root), check by checksum the page at the app's address and at
+  index.html, the README, and the voice file at voice-aoede.bin and at
+  voice-aoede.bin? followed by the first twelve characters of its checksum;
+  check that access.json and sw.js are unchanged. Read the page at both
+  addresses at least twice, at least 20 seconds apart, and write down when
+  GitHub said that index.html was uploaded, and for each reading the
+  date and time in UTC (as 2026-12-24T18:19:58Z) and the whole checksum of
+  each reading. If any reading differs, do not go on: wait, read again, and
+  find out why. GitHub's servers keep a copy of each file for 600 seconds,
+  and a "?..." on the address does not get past that copy (read on the site
+  on 25 Dec 2026). So make one more reading of both addresses at least ten
+  minutes after the upload. Only when every reading gave the new page, and
+  that last one too, upload sw.js,
+  check its checksum, and check the page, the README, the voice file and
+  access.json once more. Then try an installed copy updating from the sixth
+  build, without deleting the app or clearing what it has saved. If the
+  upload has to be undone, the sixth build goes back the same way: its
+  voice file, page and README first, worker last, with the same checks. access.json is never part
+  of an upload.
+  Going back to the sixth build once students hold codes: the sixth
+  build does not read emo-seen and has none of the corrections to the
+  access check made since. A phone whose code had ended could open
+  again there. Go back during Gary's own trial if it is needed; after
+  codes have gone out, test access on a phone at once after going back,
+  and put the corrected build up again as soon as it can be.
+  Links and the sixth build: the sixth build does not read a class code
+  after "#". On a phone that still shows the sixth build (a copy that
+  has not yet updated, or after going back to the sixth build), a link
+  from the class-codes page opens the app at its class-code box and
+  the student types the code. So send the code itself in the same
+  message as the link, and do not hand out links of the earlier form
+  (with "?c="): a browser sends that form to the server.
+  The date you enter: the app gives one day of grace. "Through 10
+  January" closes at midnight at the end of 11 January, by the phone's
+  own calendar. For a class whose last day of use is the 10th, enter
+  the 9th.
+  New codes: after you upload an access file with new codes, wait ten
+  minutes before you send the codes. Until then GitHub's servers can
+  still give out the earlier file, and a student's new code would be
+  refused ("That class code did not open the app.").
+  The access file: keep the exact file you last uploaded in one place, and
+  make the next one from it, with one copy of the class-codes page open.
+  Never upload different contents under a number that has been used: a
+  correction gets a higher number too. Do not give a class code that has
+  ended to another class: a file that lists it again opens the app again
+  for everyone who had it.
+  When a class ends: make the next access file WITHOUT that class's code
+  (the class-codes page; a higher serial, never a lower one and never
+  the same one with other contents) and upload it, and do not only let
+  the date pass. Then read the file back from the site, outside the app,
+  and check its serial and its entries. For up to ten minutes after an
+  upload, GitHub's servers can still give out the earlier file, to you
+  and to a phone (read on the site on 25 Dec 2026: they keep a copy for
+  600 seconds, and a "?..." on the address does not get past it); so
+  wait ten minutes and read it again. A phone that reads a file
+  without its code is closed, whatever its clock says. Where the phone
+  has a signal, the date is judged by the later of its own clock and the
+  website's time. A phone with no signal goes by its own clock and its
+  stored date, and learns nothing new until it next reads the file: a
+  phone kept in Airplane Mode with its date set back keeps access by the
+  date. The check runs in the page, which is public and not encrypted:
+  it stops ordinary use after a class, not a student with technical
+  skill. If the app is ever put back to an earlier build, leave the
+  latest access file in place.
 
 NEW IN v4.15 (22 Dec 2026; built, tested and audited; never deployed, v4.16 takes its place) - more actions and discoveries, and the volume buttons
   The Coach has 298 actions (82 before), 100 discoveries (40 before) and 18
@@ -246,7 +819,8 @@ NEW IN v4.12 (21 Sept 2026; built by Astra, reviewed and amended by Claude 21 Se
   A fresh, valid access file can extend a date or end a code; failed, slow,
   malformed or non-200 reads do not revoke access. Resume checks cover
   pageshow and visibility changes. Previously installed v4.11 phones can
-  use the one-time grandfather path on or before 31 October 2026.
+  use the one-time grandfather path on or before 31 October 2026 (that
+  path was taken out in the eleventh build of v4.16).
   The only new phone records are emo-access and emo-agreed.
   All v4.11 word data, definitions, exercises and existing app text remain
   unchanged. The build record is ASTRA_REPORT.md; the review record is
@@ -698,6 +1272,10 @@ Upload the new files to the same repository (drag them in; GitHub replaces
 the old ones). Every rebuild stamps sw.js with a new version, so phones pick
 up the change the next time they open the app with a connection - no need
 for anyone to reinstall.
+Since v4.16 the order matters, and not every file is uploaded: follow "How
+to upload this build" under NEW IN v4.16 near the top of this file (the
+page and this README first, sw.js last, each checked by checksum; the voice
+file only when it has changed; access.json never).
 
 ----------------------------------------------------------------------------
 IF YOU NEVER PUT IT ONLINE
