@@ -1,8 +1,17 @@
 // Save successful app files; the access file always goes straight to the network.
-const CACHE = 'emotions-1e665790';
+const CACHE = 'emotions-7b3ade44';
 const ASSETS = ['./', './index.html', './manifest.webmanifest',
                 './icon-192.png', './icon-512.png', './icon-512-maskable.png',
                 './apple-touch-icon.png'];
+// The twelfth build of v4.16 (finding 14B of the audit of the eleventh build). For ten minutes after an upload the website's servers can still
+// give out the earlier page. An update that ran in those minutes could store an earlier page under one address and the new one under the
+// other, and the phone then went on with earlier access rules. Now the worker knows its page by its SHA-256, and an update in which either
+// address gives another page does not go through: the version on the phone stays whole, and the phone tries the update again later.
+const PAGE_SHA = 'a338810fb6871d8604ba6565605aa361f60e4845f169087de90713c406c3d285';
+const PAGES = ['./', './index.html'];
+async function pageOK(buffer) {
+  try { const hash = await crypto.subtle.digest('SHA-256', buffer); return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('') === PAGE_SHA; } catch (err) { return false; }
+}
 // The recorded voice (v4.14). Kept for use with no signal, but the app installs without it: the Coach then uses the phone's voice.
 const VOICE_FILES = ['./voice-aoede.bin'];
 // v4.16 (finding 37 of the third audit): the install gives the recording this long, and then goes on without it.
@@ -12,8 +21,8 @@ const VOICE_WAIT = 45000;
 // three answers: "good" (the right size and the right checksum, worked out in full), "bad" (the wrong size or the wrong checksum)
 // and "unknown" (the checksum could not be worked out). Only "good" lets a recording be stored or carried over, and only a store
 // in which every recording was read and found "bad" counts as holding none. The size alone decides nothing any more.
-const VOICE_SIZE = 11066400;
-const VOICE_SHA = '239bc84b30e2020907503c009873491c25bb546cd181a6ce8652ac7bacd3e99a';
+const VOICE_SIZE = 11312640;
+const VOICE_SHA = '7728665cffa8e803c6a0648ffee8614dac5d04ec398ad02f3d2e71ebd4dced4f';
 const VOICE_PATH = new URL(VOICE_FILES[0], self.location.href).pathname;
 const isVoice = url => { try { return new URL(url, self.location.href).pathname === VOICE_PATH; } catch (err) { return false; } };
 async function voiceCheck(buffer) {
@@ -37,7 +46,9 @@ async function voiceIn(cache) {
   try {
     for (const request of await cache.keys()) {
       if (!isVoice(request.url)) continue;
-      try { const held = await cache.match(request); if (!held) continue; const buffer = await held.arrayBuffer(); const answer = await voiceCheck(buffer);
+      // The seventh build (finding 68 of the audit of the sixth build): an entry that the cache lists and then does not return is not
+      // known to be absent.
+      try { const held = await cache.match(request); if (!held) { unsure = true; continue; } const buffer = await held.arrayBuffer(); const answer = await voiceCheck(buffer);
         if (answer === 'good') return { buffer, unsure: false }; if (answer === 'unknown') unsure = true; }
       catch (err) { unsure = true; }
     }
@@ -46,11 +57,20 @@ async function voiceIn(cache) {
 }
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(async c => {
-    await Promise.all(ASSETS.map(async url => {
+    // 14B: both pages are read whole and checked first. Nothing is written, and the recording is not asked for, unless both are this build's.
+    const pages = await Promise.all(PAGES.map(async url => {
+      const response = await fetch(url, { cache: 'reload' });
+      if (!response.ok) throw new Error('App file unavailable: ' + url);
+      const buffer = await response.arrayBuffer();
+      if (!await pageOK(buffer)) throw new Error('Another build at: ' + url);
+      return [url, new Response(buffer, { status: 200, headers: { 'Content-Type': response.headers.get('Content-Type') || 'text/html; charset=utf-8' } })];
+    }));
+    await Promise.all(ASSETS.filter(url => !PAGES.includes(url)).map(async url => {
       const response = await fetch(url, { cache: 'reload' });
       if (!response.ok) throw new Error('App file unavailable: ' + url);
       await c.put(url, response);
     }));
+    for (const [url, response] of pages) await c.put(url, response);
     // The recording is asked for once, checked, and stored only if it passes. At the deadline the request is stopped, and nothing
     // that arrives afterwards is written (finding 47 of the audit of the fourth build, cases A and C).
     const stop = new AbortController(); let late = false;
@@ -70,7 +90,10 @@ self.addEventListener('install', e => {
 });
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
-    const previous = (await caches.keys()).filter(k => k.startsWith('emotions-') && k !== CACHE);
+    // The seventh build: the list of caches is read in a try. If it cannot be read, nothing is carried over or cleared (the page still
+    // finds an earlier recording, because it looks through every cache), and the open pages are taken over all the same.
+    let previous = [];
+    try { previous = (await caches.keys()).filter(k => k.startsWith('emotions-') && k !== CACHE); } catch (err) {}
     // v4.16, the sixth build (finding 53 of the audit of the fifth build): a marker that cannot be written, or an earlier cache
     // that cannot be cleared, no longer stops the activation; the open pages are always taken over.
     if (previous.length) {
@@ -125,6 +148,18 @@ self.addEventListener('fetch', e => {
       } catch (err) {
         let held = null;
         try { const cache = await caches.open(CACHE); held = (await voiceIn(cache)).buffer; } catch (err2) {}
+        // The eighth build (finding 82 of the audit of the seventh build): a good recording can also be in an earlier cache, because the
+        // activation carries one over only when it can list the caches. So the earlier caches are looked through too, when the list can
+        // be read; they are left as they are.
+        if (!held) {
+          try {
+            for (const k of await caches.keys()) {
+              if (!k.startsWith('emotions-') || k === CACHE) continue;
+              try { held = (await voiceIn(await caches.open(k))).buffer; } catch (err3) {}
+              if (held) break;
+            }
+          } catch (err2) {}
+        }
         if (held) return voiceResponse(held);
         throw err;
       }
@@ -144,7 +179,13 @@ self.addEventListener('fetch', e => {
     try {
       const response = await fetch(e.request);
       if (response.ok && url.origin === self.location.origin) {
-        try { await cache.put(e.request, response.clone()); } catch (err) {}
+        // The eighth build (finding 81 of the audit of the seventh build): a page is stored under its address WITHOUT the query. A link of
+        // the earlier form carries a class code in the query, and a code is not to be kept as part of a cache's key.
+        // The twelfth build (14B): and only if it is this build's own page. The visitor gets the page either way.
+        // The thirteenth build (finding 154 of the audit of the twelfth build): the same where a page address is asked for by a request that is
+        // not a navigation (a script's own fetch, a prefetch). Before, such a request stored whatever page the web gave.
+        const page = navigation || PAGES.some(p => new URL(p, self.location.href).pathname === url.pathname);
+        try { if (!page || await pageOK(await response.clone().arrayBuffer())) await cache.put(navigation && url.search ? url.origin + url.pathname : e.request, response.clone()); } catch (err) {}
       }
       return response;
     } catch (err) {
