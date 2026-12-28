@@ -16,19 +16,157 @@ scene, in a recorded voice. A Help sheet carries the instructions inside the
 app, and a class code from Gary opens it. No app store. No developer account.
 No annual fee.
 
-NEW IN v4.16 (23 to 27 Dec 2026) - the changes after fifteen audits
+NEW IN v4.17 (27 and 28 Dec 2026) - Emotions, a new type of coaching
+  v4.17 is the seventeenth build of v4.16 with one new type of coaching, and
+  nothing else. The Coach can now call out an emotion. "Emotions" is a box
+  on the Coach's second screen, after Body states. It is not checked at
+  first. When it is checked, the box opens and says: "The Coach will call
+  out an emotion for you to feel and justify. The emotion is caused by what
+  your partner said or did." The student then chooses what the Coach calls
+  out: an entire sentence ("Your partner makes you feel furious.") or just
+  the emotion ("Furious."). The sentence is the choice at first. The choice
+  is saved on the phone with the Coach's other settings.
+  The 35 emotions are Gary's: fear, anxious, scared, horrified; anger,
+  annoyed, offended, furious; sadness, disappointed, tearful, heartbroken;
+  disgust, condescending, repulsed, appalled; embarrassment, apologetic,
+  guilty, humiliated; joy, amused, playful, delighted, excited, radiant,
+  exhilarated, ecstatic; love, grateful, protective, devoted, smitten,
+  adoring, infatuated. All 35 come before any comes again, also when the
+  student changes from the sentence to the word.
+  This is an exception that Gary made to his own rule that the Coach never
+  tells an actor which feeling to play: the exercise trains emotional range
+  and the body's memory of an emotion. Help says: "With Emotions, the
+  feeling is between the two characters, and you can ignore any emotion the
+  Coach calls out, for any reason."
+  The voice: seventy new recordings in the same voice, a sentence and a word
+  for each emotion. They stand at the end of voice-aoede.bin, which is now
+  12,659,616 bytes and holds 604 recordings, of which 602 are used. Every
+  earlier recording is where it was. A phone that updates downloads the file
+  once (12.7 MB). Where the web does not give it within 45 seconds, the app
+  updates all the same, and the Coach speaks in the phone's own voice until
+  the file has arrived: use Test the voice until the recorded voice is
+  heard.
+  The Coach now has eight types of coaching: 275 actions, 94 objects, 98
+  discoveries, 27 body states, 35 emotions, 24 speech restrictions, the one
+  line that heightens and the eleven rules, 565 lines in all.
+  The second build of v4.17 (28 Dec 2026). The first build, of the evening
+  before, was never uploaded. On its scene screen a word that was wider than
+  its box was broken in the middle (finding 200): on phones of every width
+  "embarrassment", with its last letter alone on the next line; on narrow
+  phones, or with larger text, also "condescending", "disappointed" and some
+  lines that v4.16 already had. Now the letters of such a line are made
+  smaller until its longest word fits. What the Coach says did not change.
+  Nothing else in the app changed. The access check is letter for letter
+  that of the seventeenth build of v4.16.
+  Not corrected, by Gary's decision of 27 December 2026: what the audit of
+  the seventeenth build found. As Claude reads the findings, none can be met
+  by one student with one copy of the app on one phone in ordinary use, and
+  none lets anyone go on using the app after a class has ended. They need a
+  phone that misbehaves, or two open windows, and the harm is a moment: 162
+  and 193 (two windows), 187 in part and 194, 196 and 197 (a phone that
+  reports its sounds wrongly or refuses to be silenced), and 195 (a tone
+  that fails gives no notice). 199 is about old notes in the code. Every
+  correction can bring a new fault, so all of them stay as they are. 198 was
+  about the tests and is done (see below). What the paragraphs on v4.16 call
+  "left for v4.17" is not in v4.17 either; it waits for a later version.
+  The checks: test_v417.js (the new type, its screen, its recordings);
+  test_v417_types.js (each type alone and mixed brings only the lines of the
+  types that are checked, 198); test_v417_fit.js (no word of any line is
+  broken on the scene screen, 200); gates/audit_v417.py (nothing changed but
+  what the list of changes, gates/apply_v417.py, names);
+  gates/coach_model.js draws the types of each scene and has three more
+  rules (TYPES, FORM, SHARE), and six more spoiled copies must fail by them,
+  35 in all.
+  How to upload this build over the live sixteenth build of v4.16: four
+  files. The voice file CHANGED in v4.17 and goes up first; then index.html
+  and README.txt; and sw.js last. Before anything, compare the files to be
+  uploaded with the audited build, file by file, by whole checksum; read the
+  checksums of the live page, of the live sw.js, of the live voice file and
+  of the live access.json; and have the sixteenth build's files to hand (the
+  build to go back to, with its own voice-aoede.bin). Upload
+  voice-aoede.bin and check it by checksum on the site. Until the rest is
+  up, a phone that opens the sixteenth build for the first time is given
+  the new voice file, refuses it because it is not its own, and speaks in
+  its own voice; a phone that has the app already keeps the recording it
+  holds. So go on the same hour. Upload index.html and README.txt
+  next. From a browser tab outside the app (the
+  site's root), check by checksum the page at the app's address and at
+  index.html, the README, and the voice file at voice-aoede.bin and at
+  voice-aoede.bin? followed by the first twelve characters of its checksum;
+  check that access.json and sw.js are unchanged. Read the page at both
+  addresses at least twice, at least 20 seconds apart, and write down when
+  GitHub said that index.html was uploaded, and for each reading the
+  date and time in UTC (as 2026-12-24T18:19:58Z) and the whole checksum of
+  each reading. If any reading differs, do not go on: wait, read again, and
+  find out why. GitHub's servers keep a copy of each file for 600 seconds,
+  and a "?..." on the address does not get past that copy (read on the site
+  on 25 Dec 2026). So make one more reading of both addresses at least ten
+  minutes after the upload. Only when every reading gave the new page, and
+  that last one too, upload sw.js,
+  check its checksum, and check the page, the README, the voice file and
+  access.json once more. Then try an installed copy updating from the
+  sixteenth build, without deleting the app or clearing what it has saved.
+  If the upload has to be undone, the sixteenth build goes back the same
+  way: its voice file first, then page and README, worker last, with the
+  same checks. The settings that v4.17 saved do no harm there: v4.16 passes
+  over the type Emotions (where it was the only one checked, the student
+  checks another type).
+  access.json is never part of an upload.
+  Do not go back further than the sixteenth build once students hold codes.
+  The sixth build, which was live before it, does not know the kept access
+  file (emo-seen) and has none of the corrections to the access check made
+  since: a phone whose code had ended could open again there. It also does
+  not read a class code after "#" in a link. Do not hand out links of the
+  earlier form (with "?c="): a browser sends that form to the server.
+  The date you enter: the app gives one day of grace. "Through 10
+  January" closes at midnight at the end of 11 January, by the phone's
+  own calendar. For a class whose last day of use is the 10th, enter
+  the 9th.
+  New codes: after you upload an access file with new codes, wait ten
+  minutes before you send the codes. Until then GitHub's servers can
+  still give out the earlier file, and a student's new code would be
+  refused ("That class code did not open the app.").
+  The access file: keep the exact file you last uploaded in one place, and
+  make the next one from it, with one copy of the class-codes page open.
+  Never upload different contents under a number that has been used: a
+  correction gets a higher number too. Do not give a class code that has
+  ended to another class: a file that lists it again opens the app again
+  for everyone who had it.
+  When a class ends: make the next access file WITHOUT that class's code
+  (the class-codes page; a higher serial, never a lower one and never
+  the same one with other contents) and upload it, and do not only let
+  the date pass. Then read the file back from the site, outside the app,
+  and check its serial and its entries. For up to ten minutes after an
+  upload, GitHub's servers can still give out the earlier file, to you
+  and to a phone (read on the site on 25 Dec 2026: they keep a copy for
+  600 seconds, and a "?..." on the address does not get past it); so
+  wait ten minutes and read it again. A phone that reads a file
+  without its code is closed, whatever its clock says. Where the phone
+  has a signal, the date is judged by the later of its own clock and the
+  website's time. A phone with no signal goes by its own clock and its
+  stored date, and learns nothing new until it next reads the file: a
+  phone kept in Airplane Mode with its date set back keeps access by the
+  date. The check runs in the page, which is public and not encrypted:
+  it stops ordinary use after a class, not a student with technical
+  skill. If the app is ever put back to an earlier build, leave the
+  latest access file in place.
+
+NEW IN v4.16 (23 to 27 Dec 2026) - the changes after sixteen audits
   Gary had ChatGPT audit v4.15 before any upload (29 findings), and then
   audit the second, third, fourth, fifth, sixth, seventh, eighth, ninth,
-  tenth, eleventh, twelfth, thirteenth, fourteenth and fifteenth builds of v4.16 (the first build was replaced before any
+  tenth, eleventh, twelfth, thirteenth, fourteenth, fifteenth and
+  sixteenth builds of v4.16 (the first build was replaced before any
   audit). The third build went live on 23 December 2026 for Gary's own
   iPhone trial; the fourth and the fifth were never uploaded; the sixth
   went live on 24 December 2026 for his second trial, which it passed; the
   seventh, the eighth, the ninth, the tenth, the eleventh, the twelfth,
   the thirteenth, the fourteenth and the fifteenth were audited and never
-  uploaded; this is the sixteenth. The audit of the fifteenth said that
-  nothing had to be corrected before Gary's own trial on his phone. The
-  sixteenth corrects six faults of the Coach that it had left for later,
-  because a trial on one phone would not show faults that are rare. Gary's rulings of the evening of 24 December set what
+  uploaded. The sixteenth corrected six faults of the Coach that a trial on
+  one phone would not show, because they are rare; it went live on 27
+  December 2026 for his third trial, which it passed. The seventeenth
+  corrected what the audit of the sixteenth wanted corrected; it was
+  audited on 27 December, and v4.17 is built on it. Gary's rulings of the
+  evening of 24 December set what
   matters most: a student must not have access after the class ends, and
   the Coach must work. He then asked for a way of working that would stop
   the audits from finding fault after fault in the access check; since
@@ -615,13 +753,49 @@ NEW IN v4.16 (23 to 27 Dec 2026) - the changes after fifteen audits
     pauses and taps, and asks ten rules of each. Gate 10 now also
     asks that a copy of the recording that belongs to the build to go
     back to is kept (finding 182).
+  The seventeenth build (27 Dec 2026), after the audit of the sixteenth
+  build and an outside review of the plan for the corrections (Gary's
+  "option A", 1:59 p.m.). No sentence of the app is new or reworded:
+  - 183: when the app comes back to the front it looks at the date of the
+    code first. Where the date had passed in the background and an earlier
+    look at the access file was still out, it stayed open until that look
+    had ended, three seconds at most. One cost, accepted: a student whose
+    code has been extended, and whose link is being checked in the moment
+    in which the old date is found to have passed, taps "I agree" once
+    more;
+  - 184: Pause tapped when the time was up, in the quarter of a second
+    before the timer looked, held a scene that was over at "0:00 to go".
+    Now it ends the scene, with "Scene". A scene that is held has time
+    left, and the screen shows at least a second;
+  - 185: "Coach now" always gives a full interval before the next
+    coaching. Tapped just as coaching was due it could give up to a second
+    less;
+  - 186: a signal that returns while the last request for the recording is
+    failing is no longer used up: the app asks once more;
+  - 187: where the phone's own voice reports that it began a line and
+    never that it ended, or is still in the middle of a line when the next
+    one comes, the app does not start the silent sound for the volume
+    buttons, because the phone may still be speaking. If that sound has
+    stopped meanwhile, the app shows the sentence it already had for that;
+  - the checks: gates/coach_model.js begins from the line that was chosen
+    and follows it to the ear (189), and the number of a scene brings the
+    same scene back (190); it asks more rules, and 29 spoiled copies of the
+    page must each fail by the rule that is meant for them.
+    gates/access_model.js has a twelfth written sequence (183). Two notes
+    are corrected: 297 meanings (191), seventeen wrong worksheets (192).
+  Not changed, a limit of the phone's own voice (188): the app cannot know
+  how long a phone takes to begin or to speak a line in its own voice, so
+  such a line can begin late and be cut off by the next one or by "Scene".
+  The recorded voice does not have this fault: use Test the voice until the
+  recorded voice is heard. A second one, rare and found by the stricter
+  test: where the phone stands still for some seconds just as a recorded
+  line begins, that line can be heard once more in the phone's own voice.
   Found by the audit of the fifteenth build and left for v4.17 (none of
   them opens the app for a code that has ended):
   - 175: where a code was typed while the phone refused the read of the
     record, and a newer file that leaves the code out has reached the
     phone since, the older permission can still be written beside it. The
-    app stays closed. Do not go back to the sixth build once students
-    hold codes: it does not know the kept file;
+    app stays closed;
   - 176 and 178: after such a refusal, or where a code was left out and is
     listed again, a student can be asked for the agreement again although
     it is saved; with two windows open, one asks and the other does not;
@@ -649,80 +823,8 @@ NEW IN v4.16 (23 to 27 Dec 2026) - the changes after fifteen audits
   before the store is removed (finding 68), and a link with a code that does not open the app on a phone
   that holds another working code: the app stays open and says nothing
   about the link (finding 101).
-  How to upload this build over the live sixth build: the voice file
-  CHANGED in the twelfth build and again in the thirteenth (the fourteenth,
-  the fifteenth and the sixteenth have the thirteenth's file, unchanged), and is
-  uploaded too, together with
-  index.html and README.txt and before sw.js. Before anything, compare the files to be
-  uploaded with the audited build, file by file, by whole checksum; read the
-  checksums of the live page, of the live sw.js and of the live access.json;
-  and have the sixth build's files to hand (the build to go back to, with its
-  own voice-aoede.bin). Upload voice-aoede.bin, index.html and README.txt
-  first. From a browser tab outside the app (the
-  site's root), check by checksum the page at the app's address and at
-  index.html, the README, and the voice file at voice-aoede.bin and at
-  voice-aoede.bin? followed by the first twelve characters of its checksum;
-  check that access.json and sw.js are unchanged. Read the page at both
-  addresses at least twice, at least 20 seconds apart, and write down when
-  GitHub said that index.html was uploaded, and for each reading the
-  date and time in UTC (as 2026-12-24T18:19:58Z) and the whole checksum of
-  each reading. If any reading differs, do not go on: wait, read again, and
-  find out why. GitHub's servers keep a copy of each file for 600 seconds,
-  and a "?..." on the address does not get past that copy (read on the site
-  on 25 Dec 2026). So make one more reading of both addresses at least ten
-  minutes after the upload. Only when every reading gave the new page, and
-  that last one too, upload sw.js,
-  check its checksum, and check the page, the README, the voice file and
-  access.json once more. Then try an installed copy updating from the sixth
-  build, without deleting the app or clearing what it has saved. If the
-  upload has to be undone, the sixth build goes back the same way: its
-  voice file, page and README first, worker last, with the same checks. access.json is never part
-  of an upload.
-  Going back to the sixth build once students hold codes: the sixth
-  build does not read emo-seen and has none of the corrections to the
-  access check made since. A phone whose code had ended could open
-  again there. Go back during Gary's own trial if it is needed; after
-  codes have gone out, test access on a phone at once after going back,
-  and put the corrected build up again as soon as it can be.
-  Links and the sixth build: the sixth build does not read a class code
-  after "#". On a phone that still shows the sixth build (a copy that
-  has not yet updated, or after going back to the sixth build), a link
-  from the class-codes page opens the app at its class-code box and
-  the student types the code. So send the code itself in the same
-  message as the link, and do not hand out links of the earlier form
-  (with "?c="): a browser sends that form to the server.
-  The date you enter: the app gives one day of grace. "Through 10
-  January" closes at midnight at the end of 11 January, by the phone's
-  own calendar. For a class whose last day of use is the 10th, enter
-  the 9th.
-  New codes: after you upload an access file with new codes, wait ten
-  minutes before you send the codes. Until then GitHub's servers can
-  still give out the earlier file, and a student's new code would be
-  refused ("That class code did not open the app.").
-  The access file: keep the exact file you last uploaded in one place, and
-  make the next one from it, with one copy of the class-codes page open.
-  Never upload different contents under a number that has been used: a
-  correction gets a higher number too. Do not give a class code that has
-  ended to another class: a file that lists it again opens the app again
-  for everyone who had it.
-  When a class ends: make the next access file WITHOUT that class's code
-  (the class-codes page; a higher serial, never a lower one and never
-  the same one with other contents) and upload it, and do not only let
-  the date pass. Then read the file back from the site, outside the app,
-  and check its serial and its entries. For up to ten minutes after an
-  upload, GitHub's servers can still give out the earlier file, to you
-  and to a phone (read on the site on 25 Dec 2026: they keep a copy for
-  600 seconds, and a "?..." on the address does not get past it); so
-  wait ten minutes and read it again. A phone that reads a file
-  without its code is closed, whatever its clock says. Where the phone
-  has a signal, the date is judged by the later of its own clock and the
-  website's time. A phone with no signal goes by its own clock and its
-  stored date, and learns nothing new until it next reads the file: a
-  phone kept in Airplane Mode with its date set back keeps access by the
-  date. The check runs in the page, which is public and not encrypted:
-  it stops ordinary use after a class, not a student with technical
-  skill. If the app is ever put back to an earlier build, leave the
-  latest access file in place.
+  How to upload, how to make an access file, and what to do when a class
+  ends: see NEW IN v4.17 above.
 
 NEW IN v4.15 (22 Dec 2026; built, tested and audited; never deployed, v4.16 takes its place) - more actions and discoveries, and the volume buttons
   The Coach has 298 actions (82 before), 100 discoveries (40 before) and 18
@@ -1273,9 +1375,9 @@ the old ones). Every rebuild stamps sw.js with a new version, so phones pick
 up the change the next time they open the app with a connection - no need
 for anyone to reinstall.
 Since v4.16 the order matters, and not every file is uploaded: follow "How
-to upload this build" under NEW IN v4.16 near the top of this file (the
-page and this README first, sw.js last, each checked by checksum; the voice
-file only when it has changed; access.json never).
+to upload this build" under NEW IN v4.17 near the top of this file (the
+voice file first, when it has changed; then the page and this README; sw.js
+last; each checked by checksum; access.json never).
 
 ----------------------------------------------------------------------------
 IF YOU NEVER PUT IT ONLINE
