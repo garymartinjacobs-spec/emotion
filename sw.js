@@ -1,5 +1,5 @@
 // Save successful app files; the access file always goes straight to the network.
-const CACHE = 'emotions-7b3ade44';
+const CACHE = 'emotions-bd71ddfe';
 const ASSETS = ['./', './index.html', './manifest.webmanifest',
                 './icon-192.png', './icon-512.png', './icon-512-maskable.png',
                 './apple-touch-icon.png'];
@@ -7,7 +7,7 @@ const ASSETS = ['./', './index.html', './manifest.webmanifest',
 // give out the earlier page. An update that ran in those minutes could store an earlier page under one address and the new one under the
 // other, and the phone then went on with earlier access rules. Now the worker knows its page by its SHA-256, and an update in which either
 // address gives another page does not go through: the version on the phone stays whole, and the phone tries the update again later.
-const PAGE_SHA = 'a338810fb6871d8604ba6565605aa361f60e4845f169087de90713c406c3d285';
+const PAGE_SHA = '5fda5655e96346e9820f8fec2f02867658cce465105c58ca052f340f5d334b7b';
 const PAGES = ['./', './index.html'];
 async function pageOK(buffer) {
   try { const hash = await crypto.subtle.digest('SHA-256', buffer); return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, '0')).join('') === PAGE_SHA; } catch (err) { return false; }
@@ -21,8 +21,8 @@ const VOICE_WAIT = 45000;
 // three answers: "good" (the right size and the right checksum, worked out in full), "bad" (the wrong size or the wrong checksum)
 // and "unknown" (the checksum could not be worked out). Only "good" lets a recording be stored or carried over, and only a store
 // in which every recording was read and found "bad" counts as holding none. The size alone decides nothing any more.
-const VOICE_SIZE = 11312640;
-const VOICE_SHA = '7728665cffa8e803c6a0648ffee8614dac5d04ec398ad02f3d2e71ebd4dced4f';
+const VOICE_SIZE = 12659616;
+const VOICE_SHA = 'c7b1db5f5f96492a437fa6a541b921d59a9a1452597dc0d37149925ea83aea92';
 const VOICE_PATH = new URL(VOICE_FILES[0], self.location.href).pathname;
 const isVoice = url => { try { return new URL(url, self.location.href).pathname === VOICE_PATH; } catch (err) { return false; } };
 async function voiceCheck(buffer) {
